@@ -8,11 +8,13 @@ of a seeded experiment:
 * **Local Hugging Face pipelines** have no ``seed`` argument. Their sampling is driven by
   global random number generators, so the seed is applied with ``transformers.set_seed``
   right before every call.
-* **API / server back-ends with a ``seed`` field** (OpenAI, DeepSeek, Ollama, ...) receive the
-  seed through a copy of the model with that field set; chat models around a **Hugging Face
-  endpoint** receive it as a request parameter.
-* **Back-ends without any seed support** (e.g. Google Gemini) cannot be seeded. A warning is
-  emitted once per model type; repetitions are then independent samples.
+* **API / server back-ends with a ``seed`` field** (OpenAI, DeepSeek, Ollama, Google Gemini
+  with langchain-google-genai 4.1 or newer, ...) receive the seed through a copy of the model
+  with that field set; chat models around a **Hugging Face endpoint** receive it as a request
+  parameter.
+* **Back-ends without any seed support** (e.g. Google Gemini with langchain-google-genai
+  before 4.1) cannot be seeded. A warning is emitted once per model type; repetitions are then
+  independent samples.
 
 Custom model types can be registered with :func:`register_seeder`.
 """

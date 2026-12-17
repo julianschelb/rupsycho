@@ -90,8 +90,9 @@ your configuration; `cache_dir` and `huggingfacehub_api_token` (gated models) ar
 Each entry of `parameters.seeds` gives one repetition of the experiment and is applied in the way
 the back-end supports: `transformers.set_seed` before every call for local Hugging Face models,
 the `seed` parameter for OpenAI/DeepSeek and Hugging Face endpoints, the `seed` option for
-Ollama. Google Gemini cannot be seeded (a warning is emitted once). The full table, the
-caveats and how to verify reproducibility are on the [Reproducibility](reproducibility.md) page.
+Ollama, the `seed` parameter for Google Gemini with langchain-google-genai 4.1 or newer (older
+versions cannot be seeded and warn once). The full table, the caveats and how to verify
+reproducibility are on the [Reproducibility](reproducibility.md) page.
 
 ## Several models in one experiment
 

@@ -23,7 +23,7 @@ The seed of a call is applied in the way each back-end supports it:
 | OpenAI, DeepSeek | the `seed` parameter of the API (best effort on the provider's side) |
 | Ollama | the `seed` option of the request |
 | Hugging Face endpoint (`remote_huggingface`) | the `seed` parameter of the chat completion request |
-| Google Gemini | **cannot be seeded**: a `UserWarning` is emitted once per model type; repetitions are independent samples |
+| Google Gemini | the `seed` parameter of the API (best effort) with langchain-google-genai 4.1 or newer; older versions **cannot be seeded**: a `UserWarning` is emitted once per model type and repetitions are independent samples |
 | any other LangChain model | not seeded (warning); register a strategy with `rupsycho.seeding.register_seeder` |
 
 The seed is the same for every call of a repetition, so the result of a call depends only on the
