@@ -20,7 +20,7 @@ about ten seconds and walks through the whole workflow with a scripted stand-in 
 Cells that load a real model are tagged `skip-execution` and have no stored output (their
 execution count is empty). Everything else was executed, so you can read the notebooks on GitHub
 without running them. Install the model back-ends with an extra, for example
-`pip install "rupsycho[huggingface,notebook] @ git+https://github.com/julianschelb/rupsycho.git"`.
+`pip install "rupsycho[huggingface,notebook]"`.
 
 ## Scripts
 
