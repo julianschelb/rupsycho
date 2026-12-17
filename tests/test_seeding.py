@@ -123,16 +123,31 @@ class TestApiModels:
         assert sent["seed"] == 5
 
     def test_models_without_seed_support_warn_once(self):
-        pytest.importorskip("langchain_google_genai")
-        from langchain_google_genai import ChatGoogleGenerativeAI
-
-        model = ChatGoogleGenerativeAI(model="gemini-2.0-flash", api_key="test")
+        model = FakeListLLM(responses=["x"])
         assert supports_seeding(model) is False
         with pytest.warns(UserWarning, match="cannot be seeded"):
             assert seed_model(model, 1) is model
         with warnings.catch_warnings():
             warnings.simplefilter("error")
             seed_model(model, 2)  # second time: silent
+
+    def test_google_models_receive_the_seed_if_the_client_has_a_seed_field(self):
+        pytest.importorskip("langchain_google_genai")
+        from langchain_google_genai import ChatGoogleGenerativeAI
+
+        model = ChatGoogleGenerativeAI(model="gemini-2.0-flash", api_key="test")
+        if "seed" not in type(model).model_fields:  # langchain-google-genai before 4.1
+            assert supports_seeding(model) is False
+            with pytest.warns(UserWarning, match="cannot be seeded"):
+                assert seed_model(model, 1) is model
+            return
+
+        assert supports_seeding(model) is True
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            seeded = seed_model(model, 7)
+        assert (seeded.seed, model.seed) == (7, None)  # the original is untouched
+        assert seeded._prepare_params(None).seed == 7  # the generation config of the request
 
     def test_api_models_are_thread_safe(self):
         assert is_thread_safe(FakeListLLM(responses=["x"])) is True

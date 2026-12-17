@@ -186,7 +186,8 @@ class TestOpenAI:
             summary = experiment.run(max_concurrency=4, show_progress=False)
 
         assert (summary.n_calls, summary.n_failed) == (8, 4)
-        assert "InternalServerError" in summary.errors[0]
+        # the class is InternalServerError, or its subclass OpenAIAPIError in langchain-openai 1.x
+        assert "Error code: 500" in summary.errors[0]
         assert set(experiment.get_answers_as_dataframe()["Persona ID"]) == {"Conservative Persona"}
 
     def test_raise_policy_surfaces_the_client_error(self, config_dict, server):
