@@ -932,7 +932,23 @@ def test_example_experiment_creates_the_pipeline_with_the_given_settings(faked_b
     assert faked_backends.calls == [
         (
             ("text-generation",),
-            {"model": "org/small-model", "temperature": 0.2, "max_new_tokens": 16},
+            {
+                "model": "org/small-model",
+                "temperature": 0.2,
+                "max_new_tokens": 16,
+                "return_full_text": False,
+            },
+        )
+    ]
+
+
+def test_example_experiment_passes_return_full_text_only_to_text_generation(faked_backends):
+    bfi_example(model_name="org/seq2seq-model", pipeline_type="summarization")
+
+    assert faked_backends.calls == [
+        (
+            ("summarization",),
+            {"model": "org/seq2seq-model", "temperature": 0.7, "max_new_tokens": 128},
         )
     ]
 
@@ -942,8 +958,13 @@ def test_example_experiment_defaults(faked_backends):
 
     assert faked_backends.calls == [
         (
-            ("text2text-generation",),
-            {"model": "google/flan-t5-small", "temperature": 0.7, "max_new_tokens": 128},
+            ("text-generation",),
+            {
+                "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+                "temperature": 0.7,
+                "max_new_tokens": 128,
+                "return_full_text": False,
+            },
         )
     ]
 
