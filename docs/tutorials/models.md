@@ -31,6 +31,14 @@ For gated models, log in with `hf auth login` or set `HF_TOKEN`.
 For large models install the `quantization` extra and pass a `bitsandbytes_config`
 (forwarded to `transformers.BitsAndBytesConfig`).
 
+!!! note "Transformers 5"
+    Transformers 5 loads a model in the precision of its checkpoint (often `bfloat16`), where
+    Transformers 4 used `float32`. Sampled answers can therefore differ from runs with
+    rupsycho 1.0 and Transformers 4, even with the same seeds. On older NVIDIA GPUs (Pascal,
+    such as the P100) Transformers 5 may fail to load a model because one of its Hub kernels
+    does not support the GPU; set the environment variable `USE_HUB_KERNELS=0` to turn the
+    Hub kernels off.
+
 ## Hosted APIs
 
 ```json
