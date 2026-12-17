@@ -98,9 +98,10 @@ jobs:
       # Hugging Face Hub belongs to the "integration" marker and fails here.
       HF_HUB_OFFLINE: "1"
       TOKENIZERS_PARALLELISM: "false"
-      # Property-based tests use a fixed seed in CI, so that a run is reproducible and a
-      # red build is never down to the luck of the draw. Run pytest locally to explore.
-      PYTEST_ADDOPTS: --hypothesis-seed=0
+      # Property-based tests are derandomized in CI: Hypothesis loads its built-in "ci"
+      # settings profile when the CI variable is set, so a run is reproducible and a red
+      # build is never down to the luck of the draw. Run pytest locally to explore.
+      # (--hypothesis-seed has no effect on derandomized tests and makes Hypothesis warn.)
     steps:
       - uses: actions/checkout@v7
 
@@ -135,8 +136,6 @@ jobs:
     name: Core install without extras
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      PYTEST_ADDOPTS: --hypothesis-seed=0 # see the test job
     steps:
       - uses: actions/checkout@v7
 

@@ -127,10 +127,10 @@ restored between runs. Set the optional repository secret `HF_TOKEN` to avoid ra
 Some tests, for example `tests/test_properties_parsers.py`, are property-based: they use
 [Hypothesis](https://hypothesis.readthedocs.io/) and compare the library with plain reference
 implementations (`tests/helpers.py`). Locally Hypothesis explores new inputs on every run and
-prints how to reproduce a failure. CI runs the suite with a fixed seed
-(`PYTEST_ADDOPTS=--hypothesis-seed=0`), so a CI run is reproducible and never red by chance; to
-replay it locally use `pytest --hypothesis-seed=0`. The example database `.hypothesis/` is
-git-ignored.
+prints how to reproduce a failure. CI runs the suite derandomized (Hypothesis loads its built-in
+`ci` settings profile when the `CI` environment variable is set), so a CI run is reproducible and
+never red by chance; to replay it locally use `CI=true pytest`. The example database
+`.hypothesis/` is git-ignored.
 
 ### Optional dependencies in tests
 
