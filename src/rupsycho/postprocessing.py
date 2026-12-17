@@ -20,7 +20,7 @@ import glob
 import json
 import logging
 import os
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any, Literal
 
@@ -198,12 +198,14 @@ class PostprocessingPipeline:
                 logger.warning("%s failed for %r: %s", label, value, exc)
                 return None
 
+        values: Iterable[Any] = series.tolist()
         if self.show_progress:
             from tqdm import tqdm
 
-            tqdm.pandas(desc=label)
-            return series.progress_apply(guarded)  # type: ignore[attr-defined,no-any-return]
-        return series.apply(guarded)
+            values = tqdm(values, desc=label)
+        # An object column keeps a missing result as None; pandas 3 would turn a column of
+        # strings and None into its string dtype and the None into NaN
+        return pd.Series([guarded(value) for value in values], index=series.index, dtype=object)
 
     def _decide(self, text: Any, possible_answers: list[str]) -> Any:
         """Let the judge choose among ``possible_answers`` (``None`` for missing text)."""
@@ -241,10 +243,14 @@ class PostprocessingPipeline:
             int(item_id): self._answer_options(int(item_id))
             for item_id in df["instruction_item_id"].unique()
         }
-        df["decision"] = [
-            self._decide(text, options[int(item_id)])
-            for text, item_id in zip(df["cleaned_answer"], df["instruction_item_id"])
-        ]
+        df["decision"] = pd.Series(
+            [
+                self._decide(text, options[int(item_id)])
+                for text, item_id in zip(df["cleaned_answer"], df["instruction_item_id"])
+            ],
+            index=df.index,
+            dtype=object,
+        )
         return df
 
     # ------------------------------------------------------------------ entry point
