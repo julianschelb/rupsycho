@@ -11,7 +11,8 @@ fixed; breaking changes are marked.
   A missing extra raises an `ImportError` that names it.
 - `scipy`, `nltk`, `protobuf`, `langchain`, `langchain-community` and `ipywidgets` are no longer
   dependencies (`ipywidgets` is the `notebook` extra).
-- Python 3.10 – 3.14 are supported.
+- Python 3.11 – 3.14 are supported. rupsycho 1.0.0 is the last release that runs on
+  Python 3.10; pip installs it there automatically.
 
 ## Results
 

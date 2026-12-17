@@ -84,7 +84,7 @@ format too. Do not edit `CHANGELOG.md` or the version numbers; the release workf
 
 ## Code style
 
-- Python 3.10 or newer, `from __future__ import annotations`, full type hints. The package
+- Python 3.11 or newer, `from __future__ import annotations`, full type hints. The package
   ships `py.typed` and `poe typecheck` (mypy) must stay clean.
 - Google-style docstrings with `Args`, `Returns`, `Raises` and `Example` sections for every
   public object. The API reference is generated from them.
