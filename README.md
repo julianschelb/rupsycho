@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/julianschelb/rupsycho/actions/workflows/ci.yml/badge.svg)](https://github.com/julianschelb/rupsycho/actions/workflows/ci.yml)
 [![Docs](https://github.com/julianschelb/rupsycho/actions/workflows/docs.yml/badge.svg)](https://julianschelb.github.io/rupsycho/)
-[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://github.com/julianschelb/rupsycho/blob/main/pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg)](https://github.com/julianschelb/rupsycho/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/julianschelb/rupsycho/blob/main/LICENSE)
 [![arXiv](https://img.shields.io/badge/arXiv-2503.10229-b31b1b.svg)](https://arxiv.org/abs/2503.10229)
 
@@ -49,7 +49,7 @@ Extras: `huggingface` (PyTorch, Transformers), `openai`, `ollama`, `google`, `de
 (all back-ends), `configurator` (Streamlit app), `notebook`, `quantization`, `all`. Using a
 back-end whose extra is missing raises an error that names the extra to install.
 
-Requires Python 3.10 or newer (tested on 3.10 – 3.14).
+Requires Python 3.11 or newer (tested on 3.11 – 3.14).
 
 ## Quick start
 

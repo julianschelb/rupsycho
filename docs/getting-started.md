@@ -2,7 +2,7 @@
 
 ## Installation
 
-R.U.Psycho requires Python 3.10 or newer (tested on 3.10 – 3.14).
+R.U.Psycho requires Python 3.11 or newer (tested on 3.11 – 3.14).
 
 ```bash
 pip install git+https://github.com/julianschelb/rupsycho.git

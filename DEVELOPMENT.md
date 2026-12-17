@@ -8,7 +8,7 @@ documentation site is built is described in
 
 ## Prerequisites
 
-- Python 3.10 or newer (CI covers 3.10 to 3.14)
+- Python 3.11 or newer (CI covers 3.11 to 3.14)
 - git and pip (or [uv](https://docs.astral.sh/uv/))
 - No GPU is needed: the test suite runs on the CPU and downloads no models
 
@@ -250,8 +250,8 @@ page layout and for how to document new objects.
 | ----------------- | ------------------------------------ | -------------------------------------------------------------------------------- |
 | `ci.yml`          | push and pull request to `main`      | `lint`: ruff check and format check with the pinned ruff version                 |
 |                   |                                      | `typecheck`: mypy on Python 3.12 with the model back-ends installed              |
-|                   |                                      | `test`: pytest on Python 3.10 to 3.14 with a coverage gate                       |
-|                   |                                      | `core`: the suite with the mandatory dependencies only (Python 3.10)             |
+|                   |                                      | `test`: pytest on Python 3.11 to 3.14 with a coverage gate                       |
+|                   |                                      | `core`: the suite with the mandatory dependencies only (Python 3.11)             |
 |                   |                                      | `build`: sdist and wheel, `twine check`, install smoke test of the wheel         |
 | `docs.yml`        | push, pull request, manual           | `mkdocs build --strict`; deploys to GitHub Pages on pushes to `main`             |
 | `integration.yml` | manual, weekly (Monday 04:23 UTC)    | `pytest -m integration` with a cached `~/.cache/huggingface`                     |
