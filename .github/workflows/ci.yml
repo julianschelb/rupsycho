@@ -51,13 +51,13 @@ jobs:
             exit 1
           fi
 
-      - uses: astral-sh/ruff-action@v4
+      - uses: astral-sh/ruff-action@v4.1.0
         with:
           args: check
           src: src/ tests/
           version: ${{ env.RUFF_VERSION }}
 
-      - uses: astral-sh/ruff-action@v4
+      - uses: astral-sh/ruff-action@v4.1.0
         with:
           args: format --check
           src: src/ tests/
