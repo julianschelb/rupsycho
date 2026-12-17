@@ -37,11 +37,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Local Hugging Face models, remote endpoints and the model-based parsers
+# Local Hugging Face models, remote endpoints and the model-based parsers.
+# transformers 5.23 is the first release that imports every model with PyTorch 2.16, which
+# removed torch.jit.script: older releases fail to import DeBERTa, GPT-BigCode and other models.
+# transformers 5 in turn needs PyTorch 2.6 (it disables older ones) and accelerate 1.1.
 huggingface = [
-    "torch (>=2.2.0,<3.0.0)",
-    "transformers (>=4.40.0,<6.0.0)",
-    "accelerate (>=0.25.0)",
+    "torch (>=2.6.0,<3.0.0)",
+    "transformers (>=5.23.0,<6.0.0)",
+    "accelerate (>=1.1.0)",
     "sentencepiece (>=0.2.0)",
     "langchain-huggingface (>=0.3.1,<0.4.0)",
 ]
@@ -51,9 +54,9 @@ google = ["langchain-google-genai (>=2.1.12,<3.0.0)"]
 deepseek = ["langchain-deepseek (>=0.1.4,<1.0.0)"]
 # Every supported model back-end
 models = [
-    "torch (>=2.2.0,<3.0.0)",
-    "transformers (>=4.40.0,<6.0.0)",
-    "accelerate (>=0.25.0)",
+    "torch (>=2.6.0,<3.0.0)",
+    "transformers (>=5.23.0,<6.0.0)",
+    "accelerate (>=1.1.0)",
     "sentencepiece (>=0.2.0)",
     "langchain-huggingface (>=0.3.1,<0.4.0)",
     "langchain-openai (>=0.3.35,<0.4.0)",
@@ -74,9 +77,9 @@ quantization = [
     "bitsandbytes (>=0.43.0)",
 ]
 all = [
-    "torch (>=2.2.0,<3.0.0)",
-    "transformers (>=4.40.0,<6.0.0)",
-    "accelerate (>=0.25.0)",
+    "torch (>=2.6.0,<3.0.0)",
+    "transformers (>=5.23.0,<6.0.0)",
+    "accelerate (>=1.1.0)",
     "sentencepiece (>=0.2.0)",
     "langchain-huggingface (>=0.3.1,<0.4.0)",
     "langchain-openai (>=0.3.35,<0.4.0)",

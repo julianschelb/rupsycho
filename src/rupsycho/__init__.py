@@ -114,8 +114,8 @@ def example_experiment_bfi(
         Use [`load_example_experiment`][rupsycho.datasets.load_example_experiment] and add your
         model with ``experiment.add_model``.
 
-    Transformers 5 removed the ``"text2text-generation"`` pipeline of the default model. With
-    Transformers 5 pass a causal language model and ``pipeline_type="text-generation"``, for
+    The default model needs the ``"text2text-generation"`` pipeline, which Transformers 5
+    removed. Pass a causal language model and ``pipeline_type="text-generation"`` instead, for
     example ``model_name="HuggingFaceTB/SmolLM2-135M-Instruct"``.
 
     Args:
