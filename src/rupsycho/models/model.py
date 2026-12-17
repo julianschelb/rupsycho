@@ -386,7 +386,8 @@ class OpenAIModelConfig(BaseModel):
 class GoogleModelConfig(BaseModel):
     """Configuration for a Google Gemini chat model.
 
-    Requires the ``google`` extra. Gemini models cannot be seeded; see
+    Requires the ``google`` extra. Gemini models receive the experiment seed with
+    langchain-google-genai 4.1 or newer and cannot be seeded with older versions; see
     [`rupsycho.seeding`][rupsycho.seeding].
     """
 
