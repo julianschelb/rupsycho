@@ -5,7 +5,7 @@ runs it on your machine. The bundled Big Five example uses ``Qwen/Qwen2.5-0.5B-I
 1 GB; its eight generations take minutes at most on a laptop CPU). Needs the ``huggingface``
 extra::
 
-    pip install "rupsycho[huggingface] @ git+https://github.com/julianschelb/rupsycho.git"
+    pip install "rupsycho[huggingface]"
 
 Usage::
 

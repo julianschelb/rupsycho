@@ -41,8 +41,8 @@ free-text answers into scorable responses and computes item and scale scores.
 ## Installation
 
 ```bash
-pip install git+https://github.com/julianschelb/rupsycho.git          # core: configs, run loop, parsers, scoring
-pip install "rupsycho[huggingface] @ git+https://github.com/julianschelb/rupsycho.git"   # + local Hugging Face models
+pip install rupsycho                     # core: configs, run loop, parsers, scoring
+pip install "rupsycho[huggingface]"      # + local Hugging Face models
 ```
 
 Extras: `huggingface` (PyTorch, Transformers), `openai`, `ollama`, `google`, `deepseek`, `models`

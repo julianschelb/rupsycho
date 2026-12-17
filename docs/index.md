@@ -48,7 +48,7 @@ valid, scorable responses.
 ## Quick start
 
 ```bash
-pip install "rupsycho[huggingface] @ git+https://github.com/julianschelb/rupsycho.git"
+pip install "rupsycho[huggingface]"
 
 # the example configurations are not part of the installed package
 curl -O https://raw.githubusercontent.com/julianschelb/rupsycho/main/examples/data/bfi_demo_config.json

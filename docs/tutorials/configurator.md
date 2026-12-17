@@ -5,7 +5,7 @@ questionnaire of an experiment configuration without writing JSON. It is meant t
 locally.
 
 ```bash
-pip install "rupsycho[configurator] @ git+https://github.com/julianschelb/rupsycho.git"
+pip install "rupsycho[configurator]"
 rup-configurator
 ```
 

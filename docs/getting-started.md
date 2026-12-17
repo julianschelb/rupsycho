@@ -5,7 +5,7 @@
 R.U.Psycho requires Python 3.11 or newer (tested on 3.11 – 3.14).
 
 ```bash
-pip install git+https://github.com/julianschelb/rupsycho.git
+pip install rupsycho
 ```
 
 The core package is light: configurations, the run loop, parsers, scoring and the command line.
@@ -28,7 +28,7 @@ For a CPU-only environment install PyTorch from the CPU index first
 (`pip install torch --index-url https://download.pytorch.org/whl/cpu`), then:
 
 ```bash
-pip install "rupsycho[huggingface,configurator] @ git+https://github.com/julianschelb/rupsycho.git"
+pip install "rupsycho[huggingface,configurator]"
 ```
 
 The `dev`, `docs` and `test` extras are for contributors, see [Development](development.md).
