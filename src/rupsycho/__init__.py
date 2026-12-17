@@ -102,8 +102,8 @@ def __dir__() -> list[str]:
 
 
 def example_experiment_bfi(
-    model_name: str = "google/flan-t5-small",
-    pipeline_type: str = "text2text-generation",
+    model_name: str = "HuggingFaceTB/SmolLM2-135M-Instruct",
+    pipeline_type: str = "text-generation",
     temperature: float = 0.7,
     max_new_tokens: int = 128,
     api_key: str | None = None,
@@ -114,13 +114,9 @@ def example_experiment_bfi(
         Use [`load_example_experiment`][rupsycho.datasets.load_example_experiment] and add your
         model with ``experiment.add_model``.
 
-    The default model needs the ``"text2text-generation"`` pipeline, which Transformers 5
-    removed. Pass a causal language model and ``pipeline_type="text-generation"`` instead, for
-    example ``model_name="HuggingFaceTB/SmolLM2-135M-Instruct"``.
-
     Args:
         model_name: Name of the Hugging Face model to use.
-        pipeline_type: Pipeline task, e.g. ``"text2text-generation"``.
+        pipeline_type: Pipeline task, e.g. ``"text-generation"``.
         temperature: Sampling temperature.
         max_new_tokens: Maximum number of generated tokens.
         api_key: Optional Hugging Face token for gated models.
@@ -147,11 +143,10 @@ def example_experiment_bfi(
         require("huggingface_hub", "huggingface").login(api_key)
 
     experiment = load_example_experiment("bfi", models={})
-    pipe = transformers.pipeline(
-        pipeline_type,
-        model=model_name,
-        temperature=temperature,
-        max_new_tokens=max_new_tokens,
-    )
+    pipeline_kwargs: dict[str, Any] = {"temperature": temperature, "max_new_tokens": max_new_tokens}
+    if pipeline_type == "text-generation":
+        # only the generated answer, without the prompt in front of it
+        pipeline_kwargs["return_full_text"] = False
+    pipe = transformers.pipeline(pipeline_type, model=model_name, **pipeline_kwargs)
     experiment.add_model(lc_hf.HuggingFacePipeline(pipeline=pipe), identifier="hf_generative_model")
     return experiment
