@@ -7,6 +7,34 @@ bug fixes that change results, such as seeds that now take effect) see the
 
 <!-- version list -->
 
+## v1.2.0 (2026-12-18)
+
+### Features
+
+- Support LangChain 1.x and openai 3. langchain-core, langchain-huggingface, langchain-openai,
+  langchain-ollama and langchain-deepseek are allowed up to 1.x, langchain-google-genai up to 4.x
+  (which talks to Gemini through the google-genai SDK), and the `configurator` extra accepts
+  openai 3. pip now installs the current LangChain stack; LangChain 0.3 keeps working, and the
+  lower bounds are unchanged. Answers, decisions and scores were the same as with 1.1.0 in our
+  reference run (local Hugging Face models) and in a run of the OpenAI, DeepSeek and Ollama
+  clients against a local server.
+- Gemini models receive the experiment seed with langchain-google-genai 4.1 or newer, like the
+  OpenAI and DeepSeek models (best effort on the provider's side). Older versions still cannot be
+  seeded and warn once.
+- With langchain-openai 1.x, failed OpenAI and DeepSeek calls raise LangChain's subclasses of the
+  openai errors (`OpenAIAPIError` for server errors, `OpenAIRateLimitError`, `OpenAITimeoutError`,
+  ...), so `summary.errors` names these classes. `except openai.InternalServerError` and the other
+  openai exception classes still catch them.
+
+### Build
+
+- Update hypothesis, mkdocs-material, mkdocstrings, types-tqdm, pre-commit and ipykernel in the
+  development extras.
+
+### Documentation
+
+- The model and reproducibility pages say which versions of langchain-google-genai seed Gemini.
+
 ## v1.1.0 (2026-12-18)
 
 ### Features
