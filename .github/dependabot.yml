@@ -16,9 +16,10 @@ updates:
     directory: /
     schedule:
       interval: monthly
-    # Widen the declared ranges to admit newer releases instead of raising the lower bounds:
-    # the floors are what the package is tested to work with, and CI decides about the caps.
-    versioning-strategy: widen
+    # Change a declared range only when a new release falls outside it: the floors are what the
+    # package supports, and raising them would force upgrades on users. Dependabot does not
+    # offer "widen" for pip.
+    versioning-strategy: increase-if-necessary
     commit-message:
       prefix: "build"
     groups:
